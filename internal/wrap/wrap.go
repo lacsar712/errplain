@@ -1,6 +1,9 @@
 package wrap
 
-import "errors"
+import (
+	"errors"
+	"fmt"
+)
 
 var ErrDenied = errors.New("denied")
 
@@ -9,5 +12,5 @@ func Annotate(err error, msg string) error {
 	if err == nil {
 		return nil
 	}
-	return errors.New(msg + ": " + err.Error())
+	return fmt.Errorf("%s: %w", msg, err)
 }
